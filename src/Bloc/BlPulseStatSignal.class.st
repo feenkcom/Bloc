@@ -69,9 +69,9 @@ BlPulseStatSignal class >> fromSton: stonReader [
 	stonReader parseListDo: [ :each :idx |
 		idx = 1 ifFalse: [ self error: 'Invalid STON' ].
 		signal
-			basicTimestamp: (each at: #timestamp);
-			basicProcessId: (each at: #processId);
-			basicProperties: (each at: #properties);
+			timestamp: (each at: #timestamp);
+			processId: (each at: #processId);
+			properties: (each at: #properties);
 			l2: (each at: #l2);
 			min: (each at: #min);
 			max: (each at: #max) ].

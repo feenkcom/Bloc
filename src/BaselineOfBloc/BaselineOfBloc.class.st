@@ -30,7 +30,7 @@ BaselineOfBloc >> baseline: spec [
 	spec for: #'common' do: [
 		spec postLoadDoIt: #'postLoadBloc:'.
 		spec 
-			baseline: 'Beacon' with: [
+			baseline: 'BeaconCore' with: [
 				spec repository: 'github://feenkcom/beacon-st:main/src' ];
 			baseline: 'Telemetry' with: [
 				spec repository: 'github://feenkcom/pharo-telemetry:main/src' ];
@@ -44,7 +44,7 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-glutin:main/src' ].
 		spec 
 			package: #Bloc with: [
-				spec requires: #('Beacon' 'Fenster' 'Telemetry' 'Futures'). ];
+				spec requires: #('BeaconCore' 'Fenster' 'Telemetry' 'Futures'). ];
 			package: #'Bloc-Animation' with: [
 				spec requires: #(#Bloc ). ];
 			package: #'Bloc-Layout' with: [
