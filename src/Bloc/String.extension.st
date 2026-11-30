@@ -4,7 +4,7 @@ Extension { #name : #String }
 String >> asBlocElementId [
 	<return: #BlElementId>
 
-	^ BlElementId named: self asSymbol
+	^ self asSymbol asBlocElementId
 ]
 
 { #category : #'*Bloc' }
