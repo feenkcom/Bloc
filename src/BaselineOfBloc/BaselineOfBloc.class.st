@@ -38,7 +38,7 @@ BaselineOfBloc >> baseline: spec [
 					with: [ spec repository: 'github://feenkcom/pharo-futures:main/src' ];
 				baseline: 'Fenster'
 					with: [ spec repository: 'github://feenkcom/fenster:main/src' ];
-				baseline: 'Sparta'
+				baseline: 'SpartaSkia'
 					with: [ spec repository: 'github://feenkcom/Sparta:main/src' ];
 				baseline: 'Winit'
 					with: [ spec repository: 'github://feenkcom/gtoolkit-glutin:main/src' ].
@@ -55,10 +55,10 @@ BaselineOfBloc >> baseline: spec [
 				package: #'Bloc-Tests' with: [ spec requires: #(#Bloc #'BlocHost-Mock') ];
 				package: #'BlocHost-Glutin'
 					with: [ spec requires: #(#Bloc 'Fenster' 'Winit') ];
-				package: #'Bloc-Compositor' with: [ spec requires: #(#Bloc 'Sparta') ];
+				package: #'Bloc-Compositor' with: [ spec requires: #(#Bloc 'SpartaSkia') ];
 				package: #'Bloc-Sparta'
 					with: [ spec
-							requires: #('Sparta' #Bloc #'Bloc-Text' #'Bloc-Text-Elements' #'Bloc-Compositor') ];
+							requires: #('SpartaSkia' #Bloc #'Bloc-Text' #'Bloc-Text-Elements' #'Bloc-Compositor') ];
 				package: #'Bloc-Exporter' with: [ spec requires: #(#Bloc #'Bloc-Sparta') ];
 				package: #'Bloc-DevTool'
 					with: [ spec requires: #(#Bloc #'Bloc-Layout' #'Bloc-Text-Elements' #'Bloc-Text-Rope') ];
