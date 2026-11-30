@@ -34,7 +34,7 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/beacon-st:main/src' ];
 			baseline: 'Telemetry' with: [
 				spec repository: 'github://feenkcom/pharo-telemetry:main/src' ];
-			baseline: 'Futures' with: [
+			baseline: 'FuturesCore' with: [
 				spec repository: 'github://feenkcom/pharo-futures:main/src' ];
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:main/src' ];
@@ -44,7 +44,7 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-glutin:main/src' ].
 		spec 
 			package: #Bloc with: [
-				spec requires: #('BeaconCore' 'Fenster' 'Telemetry' 'Futures'). ];
+				spec requires: #('BeaconCore' 'Fenster' 'Telemetry' 'FuturesCore'). ];
 			package: #'Bloc-Animation' with: [
 				spec requires: #(#Bloc ). ];
 			package: #'Bloc-Layout' with: [
