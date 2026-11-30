@@ -30,6 +30,8 @@ BlElementFontSizeProperty >> = anObject [
 
 { #category : #'api - property' }
 BlElementFontSizeProperty >> applyOnElement: anElement [
+	(anElement respondsTo: #fontSizeProperty:)
+		ifTrue: [ ^ anElement fontSizeProperty: self ].
 	[ anElement defaultFontSize: self fontSize value ]
 		onDNU: #defaultFontSize:
 		do: [ :ex |  ]
@@ -42,9 +44,7 @@ BlElementFontSizeProperty >> canPropagateToChildren [
 
 { #category : #'api - property' }
 BlElementFontSizeProperty >> cleanUpOnElement: anElement [
-	[ anElement defaultFontSize: BlFont defaultFontSize ]
-		onDNU: #defaultFontSize:
-		do: [ :ex |  ]
+	BlDefaultRelativeFontSizeProperty default applyOnElement: anElement
 ]
 
 { #category : #accessing }
@@ -61,6 +61,14 @@ BlElementFontSizeProperty >> fontSize: aBlElementPropertyLength [
 		ifFalse: [ aBlElementPropertyLength ]
 ]
 
+{ #category : #private }
+BlElementFontSizeProperty >> fontSizePropertyIn: aProperties [
+	^ aProperties
+		propertyAt: self type
+		ifFound: [ :aProperty | aProperty ]
+		ifNone: [ BlDefaultRelativeFontSizeProperty default ]
+]
+
 { #category : #comparing }
 BlElementFontSizeProperty >> hash [
 	"Answer an integer value that is related to the identity of the receiver."
@@ -68,22 +76,27 @@ BlElementFontSizeProperty >> hash [
 	^ fontSize hash
 ]
 
+{ #category : #testing }
+BlElementFontSizeProperty >> isRelativeToDefault [
+	^ false
+]
+
 { #category : #'api - property' }
 BlElementFontSizeProperty >> resolveWithParentProperties: theParentProperties orGlobal: theGlobalProperties [
-	| aResolvedValue |
-
-	aResolvedValue := self fontSize unit
-		resolveLengthForValue: [ self fontSize value ]
-		parent: [
-			theParentProperties
-				propertyAt: self class
-				ifFound: [ :aResolvedParentProperty | aResolvedParentProperty fontSize value ]
-				ifNone: [ self class defaultFontSize value ] ]
-		global: [
-			theGlobalProperties
-				propertyAt: self class
-				ifFound: [ :aResolvedGlobalProperty | aResolvedGlobalProperty fontSize value ]
-				ifNone: [ self class defaultFontSize value ] ].
-
-	^ self class new fontSize: (BlValueWithUnit pt: aResolvedValue)
+	| aUnit aParent aGlobal aSize aRelative |
+	aUnit := self fontSize unit.
+	aParent := [ self fontSizePropertyIn: theParentProperties ].
+	aGlobal := [ self fontSizePropertyIn: theGlobalProperties ].
+	aSize := aUnit
+			resolveLengthForValue: [ self fontSize value ]
+			parent: [ aParent value fontSize value ]
+			global: [ aGlobal value fontSize value ].
+	aRelative := aUnit = BlUnit pt
+			ifTrue: [ self isRelativeToDefault ]
+			ifFalse: [ (aUnit = BlUnit rem ifTrue: [ aGlobal value ] ifFalse: [ aParent value ])
+					isRelativeToDefault ].
+	^ (aRelative
+		ifTrue: [ BlDefaultRelativeFontSizeProperty ]
+		ifFalse: [ BlElementFontSizeProperty ]) new
+		fontSize: (BlValueWithUnit pt: aSize)
 ]
