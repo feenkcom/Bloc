@@ -116,13 +116,23 @@ BlTextElement >> createTextParagraph [
 ]
 
 { #category : #'api - font size' }
-BlTextElement >> defaultFontSize: aNumber [	
-	defaultFontSize = aNumber
-		ifTrue: [ ^ self ].
+BlTextElement >> defaultFontSize: aNumber [
+	self defaultFontSizeAttribute: (BlFontSizeDefaultAttribute size: aNumber)
+]
 
-	defaultFontSize := aNumber.
-	
-	self text defaultFontSize: aNumber.
+{ #category : #private }
+BlTextElement >> defaultFontSizeAttribute [
+	defaultFontSize ifNil: [ ^ nil ].
+	^ (defaultFontSize isKindOf: BlFontSizeDefaultAttribute)
+		ifTrue: [ defaultFontSize ]
+		ifFalse: [ BlFontSizeDefaultAttribute size: defaultFontSize ]
+]
+
+{ #category : #private }
+BlTextElement >> defaultFontSizeAttribute: anAttribute [
+	self defaultFontSizeAttribute = anAttribute ifTrue: [ ^ self ].
+	defaultFontSize := anAttribute.
+	self text attribute: anAttribute.
 	self textChanged
 ]
 
@@ -167,6 +177,16 @@ BlTextElement >> deselect: aFromIndex to: aToIndex [
 BlTextElement >> editorMeasurement [
 	self measurement: BlTextElementEditorMeasurementStrategy uniqueInstance.
 	self baseline: BlTextParagraphAscentLooseBaseline uniqueInstance
+]
+
+{ #category : #accessing }
+BlTextElement >> fontSizeProperty: aProperty [
+	| aSize |
+	aSize := aProperty fontSize value.
+	aProperty isRelativeToDefault
+		ifTrue: [ ^ self
+				defaultFontSizeAttribute: (BlFontSizeDefaultScaleAttribute scale: aSize / BlFont defaultFontSize) ].
+	self defaultFontSize: aSize
 ]
 
 { #category : #geometry }
@@ -467,23 +487,21 @@ BlTextElement >> text: aBlText [
 	Note, that aTextModel should be an instance of BrText.
 	aTextModel must not be nil"
 
-	self
-		assert: [ aBlText isNotNil ]
-		description: [ 'A text must not be nil' ].
-		
+	self assert: [ aBlText isNotNil ] description: [ 'A text must not be nil' ].
+
 	self
 		assert: [ aBlText isKindOf: BlText ]
 		description: [ 'A text must be an instance of Text' ].
-		
-	text = aBlText
-		ifTrue: [ ^ self ].
-		
+
+	text = aBlText ifTrue: [ ^ self ].
+
 	text ifNotNil: [ :anOldText | self unsubscribeFromText: anOldText ].
 
 	text := aBlText.
-	defaultFontSize ifNotNil: [ :aDefaultFontSize | text defaultFontSize: aDefaultFontSize ].
+	self defaultFontSizeAttribute
+		ifNotNil: [ :anAttribute | text attribute: anAttribute ].
 	self textChanged.
-	
+
 	self subscribeToText: aBlText
 ]
 
