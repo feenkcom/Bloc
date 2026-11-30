@@ -181,12 +181,9 @@ BlTextElement >> editorMeasurement [
 
 { #category : #accessing }
 BlTextElement >> fontSizeProperty: aProperty [
-	| aSize |
-	aSize := aProperty fontSize value.
 	aProperty isRelativeToDefault
-		ifTrue: [ ^ self
-				defaultFontSizeAttribute: (BlFontSizeDefaultScaleAttribute scale: aSize / BlFont defaultFontSize) ].
-	self defaultFontSize: aSize
+		ifTrue: [ ^ self defaultFontSizeAttribute: aProperty asDefaultFontSizeAttribute ].
+	self defaultFontSize: aProperty fontSize value
 ]
 
 { #category : #geometry }

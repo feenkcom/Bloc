@@ -51,6 +51,13 @@ BlSubTheme >> constantAt: aName put: aValue [
 	constants at: aName put: aValue
 ]
 
+{ #category : #accessing }
+BlSubTheme >> constantAtOrDefault: aName [
+	^ constants
+		at: aName
+		ifAbsent: [ (self class theme: self theme) constantAt: aName ]
+]
+
 { #category : #'as yet unclassified' }
 BlSubTheme >> initializeConstants [
 	constants := OrderedDictionary new

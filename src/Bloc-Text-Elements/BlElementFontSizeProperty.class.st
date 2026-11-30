@@ -37,6 +37,15 @@ BlElementFontSizeProperty >> applyOnElement: anElement [
 		do: [ :ex |  ]
 ]
 
+{ #category : #converting }
+BlElementFontSizeProperty >> asDefaultFontSizeAttribute [
+	| aSize |
+	aSize := self fontSize value.
+	^ self isRelativeToDefault
+		ifTrue: [ BlFontSizeDefaultScaleAttribute scale: aSize / BlFont defaultFontSize ]
+		ifFalse: [ BlFontSizeDefaultAttribute size: aSize ]
+]
+
 { #category : #testing }
 BlElementFontSizeProperty >> canPropagateToChildren [
 	^ true

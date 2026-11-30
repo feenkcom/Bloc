@@ -39,7 +39,7 @@ BlTextDefaultFontAttribute >> font: aFont [
 	self
 		assert: [ font isNil ]
 		description: [ 'I am immutable and can not be modified' ].
-	font := aFont
+	font := aFont copy
 ]
 
 { #category : #comparing }
