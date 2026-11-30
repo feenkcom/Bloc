@@ -65,9 +65,9 @@ BlSpaceRenderSignal class >> fromSton: stonReader [
 	stonReader parseListDo: [ :each :idx |
 		idx = 1 ifFalse: [ self error: 'Invalid STON' ].
 		signal
-			basicTimestamp: (each at: #timestamp);
-			basicProcessId: (each at: #processId);
-			basicProperties: (each at: #properties);
+			timestamp: (each at: #timestamp);
+			processId: (each at: #processId);
+			properties: (each at: #properties);
 			space: (each at: #space);
 			action: (each at: #action) ].
 	^signal
