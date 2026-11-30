@@ -84,7 +84,9 @@ Bloc class >> enableDebugMode [
 
 { #category : #testing }
 Bloc class >> hasSparta [
-	^ self environment includesKey: #BlSpartaRenderer
+	"Bloc depends on Sparta"
+	
+	^ true
 ]
 
 { #category : #children }
@@ -119,19 +121,6 @@ Bloc class >> preferableHostClass [
 { #category : #accessing }
 Bloc class >> preferableHostClass: aHostClass [
 	PreferableHostClass := aHostClass
-]
-
-{ #category : #accessing }
-Bloc class >> preferableSpartaCanvas [
-	^ PreferableSpartaCanvasBuilder ifNil: [ PreferableSpartaCanvasBuilder := (self environment at: #BlSpartaRenderer) defaultCanvasBuilder class ]
-]
-
-{ #category : #accessing }
-Bloc class >> preferableSpartaCanvas: aBuilderClass [
-	PreferableSpartaCanvasBuilder := aBuilderClass.
-	
-	"change preferable universe host according to new setting"
-	(self environment at: #BlSpartaRenderer) defaultCanvasBuilder: aBuilderClass new
 ]
 
 { #category : #settings }
