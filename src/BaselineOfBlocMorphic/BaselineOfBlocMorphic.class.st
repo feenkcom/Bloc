@@ -12,14 +12,14 @@ BaselineOfBlocMorphic >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
 		spec 
-			baseline: 'BlocCore' with: [
-				spec repository: 'github://feenkcom/Bloc/src' ];
+			baseline: 'Bloc' with: [
+				spec repository: 'github://feenkcom/Bloc:main/src' ];
 			baseline: 'Fenster' with: [
-				spec repository: 'github://feenkcom/fenster/src' ].
+				spec repository: 'github://feenkcom/fenster:main/src' ].
 
 		spec 
 			package: #'BlocHost-Morphic' with: [
-				spec requires: #(#BlocCore #Fenster) ] ].
+				spec requires: #(#Bloc #Fenster) ] ].
 ]
 
 { #category : #'post load' }
