@@ -21,8 +21,8 @@ BlSpartaSkiaCanvasBuilder class >> extent: aPoint [
 BlSpartaSkiaCanvasBuilder class >> isSupported [
 	<return: #Boolean>
 
-	^ (self environment includesKey: #SkiaCanvas)
-		and: [ (self environment at: #SkiaLibrary) uniqueInstance hasModule ]
+	^ (self environment hasClassNamed: #SkiaCanvas)
+		and: [ (self environment classNamed: #SkiaLibrary) uniqueInstance hasModule ]
 ]
 
 { #category : #accessing }
