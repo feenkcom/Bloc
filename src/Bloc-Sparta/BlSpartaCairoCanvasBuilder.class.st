@@ -18,7 +18,7 @@ BlSpartaCairoCanvasBuilder class >> extent: aPoint [
 { #category : #accessing }
 BlSpartaCairoCanvasBuilder class >> isSupported [
 	<return: #Boolean>
-	^ self environment includesKey: #SpartaCairoCanvas
+	^ self environment hasClassNamed: #SpartaCairoCanvas
 ]
 
 { #category : #accessing }

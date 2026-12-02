@@ -22,7 +22,7 @@ BlSpartaMozSkiaCanvasBuilder class >> extent: aPoint [
 BlSpartaMozSkiaCanvasBuilder class >> isSupported [
 	<return: #Boolean>
 	
-	^ (self environment includesKey: #MozSkiaCanvas) and: [ (self environment at: #MozSkiaCanvas) isSupported ]
+	^ (self environment hasClassNamed: #MozSkiaCanvas) and: [ (self environment classNamed: #MozSkiaCanvas) isSupported ]
 ]
 
 { #category : #accessing }

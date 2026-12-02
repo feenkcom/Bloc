@@ -14,15 +14,15 @@ Class {
 BlSpartaSkiaCanvasBuilder class >> extent: aPoint [
 	<return: #SpartaCanvas>
 
-	^ (self environment at: #SkiaCanvas) extent: aPoint
+	^ (self environment classNamed: #SkiaCanvas) extent: aPoint
 ]
 
 { #category : #accessing }
 BlSpartaSkiaCanvasBuilder class >> isSupported [
 	<return: #Boolean>
 
-	^ (self environment includesKey: #SkiaCanvas)
-		and: [ (self environment at: #SkiaLibrary) uniqueInstance hasModule ]
+	^ (self environment hasClassNamed: #SkiaCanvas)
+		and: [ (self environment classNamed: #SkiaLibrary) uniqueInstance hasModule ]
 ]
 
 { #category : #accessing }
@@ -35,7 +35,7 @@ BlSpartaSkiaCanvasBuilder class >> label [
 BlSpartaSkiaCanvasBuilder class >> offscreen [
 	<return: #SpartaCanvas>
 
-	^ (self environment at: #SkiaCanvas) offscreen
+	^ (self environment classNamed: #SkiaCanvas) offscreen
 ]
 
 { #category : #'api - instance creation' }
@@ -114,29 +114,29 @@ BlSpartaSkiaCanvasBuilder class >> supportsXlibSurface [
 
 { #category : #'api - instance creation' }
 BlSpartaSkiaCanvasBuilder class >> svg: aFileName extent: aPoint [
-	^ SkiaCanvas svg: aFileName extent: aPoint
+	^ (self environment classNamed: #SkiaCanvas) svg: aFileName extent: aPoint
 ]
 
 { #category : #'instance creation' }
 BlSpartaSkiaCanvasBuilder >> forBufferOn: aRendererSurface [
 	<return: #SpartaCanvas>
 
-	^ (self class environment at: #SkiaCanvas)
+	^ (self class environment classNamed: #SkiaCanvas)
 		createForData: aRendererSurface buffer
 		extent: aRendererSurface extent
 		stride: aRendererSurface stride
-		format: (self class environment at: #SkiaColorType) BGRA8888
+		format: (self class environment classNamed: #SkiaColorType) BGRA8888
 ]
 
 { #category : #'instance creation' }
 BlSpartaSkiaCanvasBuilder >> forFormOn: aRendererSurface [
 	<return: #SpartaCanvas>
 
-	^ (self class environment at: #SkiaCanvas)
+	^ (self class environment classNamed: #SkiaCanvas)
 		createForData: aRendererSurface pointer
 		extent: aRendererSurface extent
 		stride: aRendererSurface stride
-		format: (self class environment at: #SkiaColorType) BGRA8888
+		format: (self class environment classNamed: #SkiaColorType) BGRA8888
 ]
 
 { #category : #'instance creation' }
@@ -144,15 +144,15 @@ BlSpartaSkiaCanvasBuilder >> forOpenGLOn: aRendererSurface [
 	| aSkiaBackendRenderTarget |
 	<return: #SpartaCanvas>
 
-	aSkiaBackendRenderTarget := (self class environment at: #SkiaBackendRenderTarget)
+	aSkiaBackendRenderTarget := (self class environment classNamed: #SkiaBackendRenderTarget)
 		newGlExtent: aRendererSurface physicalSize asPoint
 		sampleCount: aRendererSurface sampleCount
 		stencilBits: aRendererSurface stencilBits
 		framebufferId: aRendererSurface framebufferId
 		framebufferFormat: aRendererSurface framebufferFormat.
 
-	^ (self class environment at: #SkiaCanvas)
+	^ (self class environment classNamed: #SkiaCanvas)
 		createFromRenderTarget: aSkiaBackendRenderTarget
-		format: (self class environment at: #SkiaColorType) RGBA8888
+		format: (self class environment classNamed: #SkiaColorType) RGBA8888
 		context: aRendererSurface context
 ]

@@ -8,8 +8,8 @@ Class {
 BlSpartaWebrenderCanvasBuilder class >> isSupported [
 	<return: #Boolean>
 	
-	^ (self environment includesKey: #WebrenderCanvas)
-		and: [ (self environment at: #WebrenderLibrary) uniqueInstance hasModule ]
+	^ (self environment hasClassNamed: #WebrenderCanvas)
+		and: [ (self environment classNamed: #WebrenderLibrary) uniqueInstance hasModule ]
 ]
 
 { #category : #accessing }
