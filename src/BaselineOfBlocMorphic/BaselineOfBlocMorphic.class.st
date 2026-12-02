@@ -10,7 +10,7 @@ BaselineOfBlocMorphic >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Bloc' with: [
-				spec repository: 'github://feenkcom/Bloc:v0.9.145/src' ].
+				spec repository: 'github://feenkcom/Bloc:v0.9.146/src' ].
 
 		spec package: 'BlocHost-Morphic' with: [
 			spec requires: #(#Bloc) ].
