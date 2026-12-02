@@ -19,7 +19,7 @@ Class {
 	#name : #BaselineOfBloc,
 	#superclass : #BaselineOf,
 	#classVars : [
-		'PostLoaded'
+		''
 	],
 	#category : #BaselineOfBloc
 }
@@ -79,21 +79,4 @@ BaselineOfBloc >> baseline: spec [
 		spec package: 'Bloc-Scripter' with: [
 			spec requires: #(#Bloc #'Bloc-Layout' #'Bloc-Exporter' #'BlocHost-Mock') ].
 	]
-]
-
-{ #category : #'post load' }
-BaselineOfBloc >> postLoadBloc: spec [
-	(PostLoaded isNotNil and: [ PostLoaded ])
-		ifTrue: [ ^ self ].
-		
-	PostLoaded := true.
-	self postLoadMorphicHost: spec
-]
-
-{ #category : #'post load' }
-BaselineOfBloc >> postLoadMorphicHost: spec [
-
-	"This will select an appropriate UI manager"
-	SystemVersion current major < 8
-		ifTrue: [ UIManager default: UIManager forCurrentSystemConfiguration ]
 ]

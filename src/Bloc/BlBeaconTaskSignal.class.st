@@ -22,9 +22,9 @@ BlBeaconTaskSignal class >> fromSton: stonReader [
 	stonReader parseListDo: [ :each :idx |
 		idx = 1 ifFalse: [ self error: 'Invalid STON' ].
 		aSignal
-			basicTimestamp: (each at: #timestamp);
-			basicProcessId: (each at: #processId);
-			basicProperties: (each at: #properties);
+			timestamp: (each at: #timestamp);
+			processId: (each at: #processId);
+			properties: (each at: #properties);
 			callingMethod: (each at: #callingMethod);
 			task: (each at: #task);
 			message: (each at: #message) ].
