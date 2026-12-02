@@ -18,6 +18,36 @@ BlTextElementExamples >> loremIpsumText [
 	^ (String loremIpsum: 50) asRopedText
 ]
 
+{ #category : #examples }
+BlTextElementExamples >> reapplyingPlainFontUpdatesLayout [
+	<gtExample>
+	<return: #BlScripter>
+	| aFont aText aContainer aScripter anInitialWidth |
+	aFont := BlFont new
+			familyName: 'Source Sans Pro';
+			fontSize: 14;
+			yourself.
+	aText := BlAttributedTextElement new
+			text: 'Wide letters WWWiii' asRopedText;
+			defaultFont: aFont;
+			yourself.
+	aContainer := BlElement new
+			layout: BlLinearLayout vertical;
+			size: 600 @ 160;
+			addChild: aText;
+			yourself.
+	aScripter := BlScripter new element: aContainer.
+	anInitialWidth := aText extent x.
+	aScripter
+		doStep: [ :aStep | 
+			aStep
+				label: 'Reapply the font after increasing its size';
+				block: [ aFont fontSize: 32.
+					aText defaultFont: aFont ] ].
+	self assert: aText extent x > anInitialWidth.
+	^ aScripter
+]
+
 { #category : #example }
 BlTextElementExamples >> simpleText [
 	<gtExample>
@@ -77,4 +107,19 @@ BlTextElementExamples >> textElement [
 	textElement clipChildren: false.
 	self assert: textElement text equals: text.
 	^ textElement
+]
+
+{ #category : #examples }
+BlTextElementExamples >> textReplacementWithLegacyDefaultFontSize [
+	<gtExample>
+	<return: #BlTextElement>
+	| aTextElement aBuilder |
+	aTextElement := BlTextElement new text: 'Original' asRopedText.
+	aTextElement instVarNamed: 'defaultFontSize' put: (BlValueWithUnit pt: 22).
+	aTextElement text: 'Replacement' asRopedText.
+	aBuilder := BlTextFontAndStyleBuilder new.
+	aTextElement text iterator nextSpan attributes
+		do: [ :anAttribute | anAttribute applyOnFontAndStyleBuilder: aBuilder theme: aTextElement theme ].
+	self assert: aBuilder resolvedFontSize value equals: 22.
+	^ aTextElement
 ]

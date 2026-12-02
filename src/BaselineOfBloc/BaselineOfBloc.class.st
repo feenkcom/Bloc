@@ -18,9 +18,6 @@ You can learn Bloc following a memory game tutorial: [00-memory-game.pillar](fil
 Class {
 	#name : #BaselineOfBloc,
 	#superclass : #BaselineOf,
-	#classVars : [
-		'PostLoaded'
-	],
 	#category : #BaselineOfBloc
 }
 
@@ -28,28 +25,27 @@ Class {
 BaselineOfBloc >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
-		spec postLoadDoIt: #'postLoadBloc:'.
 		spec
-			baseline: 'Beacon' with: [
-				spec repository: 'github://feenkcom/pharo-beacon:v0.5.128/src' ].
+			baseline: 'BeaconCore' with: [
+				spec repository: 'github://feenkcom/beacon-st:v0.5.129/src' ].
 		spec
 			baseline: 'Telemetry' with: [
-				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.83/src' ].
+				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.86/src' ].
 		spec
-			baseline: 'Futures' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.171/src' ].
+			baseline: 'FuturesCore' with: [
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.172/src' ].
 		spec
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
 		spec
-			baseline: 'Sparta' with: [
-				spec repository: 'github://feenkcom/Sparta:v0.8.248/src' ].
+			baseline: 'SpartaSkia' with: [
+				spec repository: 'github://feenkcom/Sparta:v0.8.249/src' ].
 		spec
 			baseline: 'Winit' with: [
-				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.167/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.168/src' ].
 
 		spec package: 'Bloc' with: [
-			spec requires: #(#Beacon #Fenster #Telemetry #Futures) ].
+			spec requires: #(#BeaconCore #Fenster #Telemetry #FuturesCore) ].
 		spec package: 'Bloc-Animation' with: [
 			spec requires: #(#Bloc) ].
 		spec package: 'Bloc-Layout' with: [
@@ -61,17 +57,15 @@ BaselineOfBloc >> baseline: spec [
 		spec package: 'Bloc-Text-Elements' with: [
 			spec requires: #(#Bloc #'Bloc-Text' #'Bloc-Text-Rope') ].
 		spec package: 'BlocHost-Mock' with: [
-			spec requires: #(#Bloc #Bloc) ].
-		spec package: 'BlocHost-Morphic' with: [
 			spec requires: #(#Bloc) ].
 		spec package: 'Bloc-Tests' with: [
 			spec requires: #(#Bloc #'BlocHost-Mock') ].
 		spec package: 'BlocHost-Glutin' with: [
 			spec requires: #(#Bloc #Fenster #Winit) ].
 		spec package: 'Bloc-Compositor' with: [
-			spec requires: #(#Bloc #Sparta) ].
+			spec requires: #(#Bloc #SpartaSkia) ].
 		spec package: 'Bloc-Sparta' with: [
-			spec requires: #(#Sparta #Bloc #'Bloc-Text' #'Bloc-Text-Elements' #'Bloc-Compositor') ].
+			spec requires: #(#SpartaSkia #Bloc #'Bloc-Text' #'Bloc-Text-Elements' #'Bloc-Compositor') ].
 		spec package: 'Bloc-Exporter' with: [
 			spec requires: #(#Bloc #'Bloc-Sparta') ].
 		spec package: 'Bloc-DevTool' with: [
@@ -79,21 +73,4 @@ BaselineOfBloc >> baseline: spec [
 		spec package: 'Bloc-Scripter' with: [
 			spec requires: #(#Bloc #'Bloc-Layout' #'Bloc-Exporter' #'BlocHost-Mock') ].
 	]
-]
-
-{ #category : #'post load' }
-BaselineOfBloc >> postLoadBloc: spec [
-	(PostLoaded isNotNil and: [ PostLoaded ])
-		ifTrue: [ ^ self ].
-		
-	PostLoaded := true.
-	self postLoadMorphicHost: spec
-]
-
-{ #category : #'post load' }
-BaselineOfBloc >> postLoadMorphicHost: spec [
-
-	"This will select an appropriate UI manager"
-	SystemVersion current major < 8
-		ifTrue: [ UIManager default: UIManager forCurrentSystemConfiguration ]
 ]

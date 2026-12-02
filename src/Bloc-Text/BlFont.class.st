@@ -27,6 +27,16 @@ BlFont >> applyOnText: aBlText [
 		perform: self fontSlant name
 ]
 
+{ #category : #theme }
+BlFont >> blocResolveFontForTheme: aTheme [
+	^ self
+]
+
+{ #category : #theme }
+BlFont >> blocResolveForTheme: aTheme [
+	^ self
+]
+
 { #category : #accessing }
 BlFont >> fontPropertiesTarget [
 	<return: #TBlFont>

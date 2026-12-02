@@ -39,6 +39,11 @@ TBlTextStyleable >> decorationDo: aBlock [
 	self attributesBuilder attribute: anAttribute
 ]
 
+{ #category : #font }
+TBlTextStyleable >> defaultFont: aFont [
+	self attributesBuilder attribute: (BlTextDefaultFontAttribute font: aFont)
+]
+
 { #category : #'api - text font' }
 TBlTextStyleable >> defaultFontName: aString [
 	self attributesBuilder attribute: (BlFontFamilyDefaultAttribute named: aString)

@@ -8,7 +8,9 @@ Class {
 		'decoration',
 		'defaultFontSize',
 		'defaultFontFamilyName',
-		'background'
+		'background',
+		'defaultFont',
+		'defaultFontSizeScale'
 	],
 	#category : #'Bloc-Text-Text-Support'
 }
@@ -54,6 +56,11 @@ BlTextFontAndStyleBuilder >> defaultFamilyName: aString [
 	defaultFontFamilyName := aString
 ]
 
+{ #category : #accessing }
+BlTextFontAndStyleBuilder >> defaultFont: aFont [
+	defaultFont := aFont
+]
+
 { #category : #'font - size' }
 BlTextFontAndStyleBuilder >> defaultFontSizePt: aNumber [
 	self
@@ -61,6 +68,11 @@ BlTextFontAndStyleBuilder >> defaultFontSizePt: aNumber [
 		description: [ 'Must be a number' ].
 
 	defaultFontSize := aNumber
+]
+
+{ #category : #accessing }
+BlTextFontAndStyleBuilder >> defaultFontSizeScale: aNumber [
+	defaultFontSizeScale := aNumber
 ]
 
 { #category : #accessing }
@@ -90,6 +102,14 @@ BlTextFontAndStyleBuilder >> fontPropertiesTarget [
 	^ self
 ]
 
+{ #category : #private }
+BlTextFontAndStyleBuilder >> fontSizeValueOf: aSize relativeTo: aBaseSize [
+	^ aSize unit
+		resolveLengthForValue: aSize value
+		parent: aBaseSize
+		global: aBaseSize
+]
+
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomBackground [
 	^ background notNil
@@ -107,22 +127,24 @@ BlTextFontAndStyleBuilder >> hasCustomDecoration [
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomFamilyName [
-	^ fontFamilyName notNil or: [ defaultFontFamilyName notNil ]
+	^ self resolvedFontFamilyName notNil
 ]
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomFontSize [
-	^ fontSize notNil or: [ defaultFontSize notNil ]
+	^ fontSize notNil
+		or: [ defaultFontSize notNil
+				or: [ defaultFontSizeScale notNil or: [ defaultFont notNil ] ] ]
 ]
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomFontSlant [
-	^ fontSlant notNil
+	^ self fontSlant notNil
 ]
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomFontStretch [
-	^ fontStretch notNil
+	^ self fontStretch notNil
 ]
 
 { #category : #testing }
@@ -132,7 +154,7 @@ BlTextFontAndStyleBuilder >> hasCustomFontStyle [
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomFontWeight [
-	^ fontWeight notNil
+	^ self fontWeight notNil
 ]
 
 { #category : #initialization }
@@ -140,22 +162,49 @@ BlTextFontAndStyleBuilder >> initialize [
 	super initialize
 ]
 
+{ #category : #'private - accessing' }
+BlTextFontAndStyleBuilder >> privateFontSlant [
+	^ fontSlant ifNil: [ defaultFont ifNotNil: [ :v | v fontSlant ] ]
+]
+
+{ #category : #'private - accessing' }
+BlTextFontAndStyleBuilder >> privateFontStretch [
+	^ fontStretch ifNil: [ defaultFont ifNotNil: [ :v | v fontStretch ] ]
+]
+
+{ #category : #'private - accessing' }
+BlTextFontAndStyleBuilder >> privateFontWeight [
+	^ fontWeight ifNil: [ defaultFont ifNotNil: [ :v | v fontWeight ] ]
+]
+
+{ #category : #private }
+BlTextFontAndStyleBuilder >> resolvedDefaultFontSize [
+	| aBaseSize |
+	defaultFontSize ifNotNil: [ ^ defaultFontSize ].
+	aBaseSize := defaultFont
+			ifNotNil: [ self fontSizeValueOf: defaultFont fontSize relativeTo: BlFont defaultFontSize ].
+	^ defaultFontSizeScale
+		ifNil: [ aBaseSize ]
+		ifNotNil: [ :aScale | (aBaseSize ifNil: [ BlFont defaultFontSize ]) * aScale ]
+]
+
 { #category : #'font - name' }
 BlTextFontAndStyleBuilder >> resolvedFontFamilyName [
 	<return: #String>
-	
-	^ self familyName ifNil: [ defaultFontFamilyName ]
+	^ self familyName
+		ifNil: [ defaultFontFamilyName ifNil: [ defaultFont ifNotNil: [ :v | v familyName ] ] ]
 ]
 
 { #category : #'font - size' }
-BlTextFontAndStyleBuilder >> resolvedFontSize [	
+BlTextFontAndStyleBuilder >> resolvedFontSize [
 	<return: #BlValueWithUnit>
-
-	^ fontSize
-		ifNil: [ BlValueWithUnit pt: defaultFontSize ]
-		ifNotNil: [ :aNotYetResolvedFontSize |
-			BlValueWithUnit pt: (aNotYetResolvedFontSize unit
-				resolveLengthForValue: aNotYetResolvedFontSize value
-				parent: [ defaultFontSize ifNil: [ BlFont defaultFontSize ] ]
-				global: [ defaultFontSize ifNil: [ BlFont defaultFontSize ] ]) ]
+	| aDefaultSize |
+	aDefaultSize := self resolvedDefaultFontSize.
+	^ BlValueWithUnit
+		pt: (fontSize
+				ifNil: [ aDefaultSize ]
+				ifNotNil: [ :aSize | 
+					self
+						fontSizeValueOf: aSize
+						relativeTo: (aDefaultSize ifNil: [ BlFont defaultFontSize ]) ])
 ]

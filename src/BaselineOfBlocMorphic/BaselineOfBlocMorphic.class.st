@@ -1,9 +1,6 @@
 Class {
 	#name : #BaselineOfBlocMorphic,
 	#superclass : #BaselineOf,
-	#classVars : [
-		'PostLoaded'
-	],
 	#category : #BaselineOfBlocMorphic
 }
 
@@ -11,30 +8,11 @@ Class {
 BaselineOfBlocMorphic >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
-		spec 
-			baseline: 'BlocCore' with: [
-				spec repository: 'github://feenkcom/Bloc/src' ];
-			baseline: 'Fenster' with: [
-				spec repository: 'github://feenkcom/fenster/src' ].
+		spec
+			baseline: 'Bloc' with: [
+				spec repository: 'github://feenkcom/Bloc:v0.9.147/src' ].
 
-		spec 
-			package: #'BlocHost-Morphic' with: [
-				spec requires: #(#BlocCore #Fenster) ] ].
-]
-
-{ #category : #'post load' }
-BaselineOfBlocMorphic >> postLoadBloc: spec [
-	(PostLoaded isNotNil and: [ PostLoaded ])
-		ifTrue: [ ^ self ].
-		
-	PostLoaded := true.
-	self postLoadMorphicHost: spec
-]
-
-{ #category : #'post load' }
-BaselineOfBlocMorphic >> postLoadMorphicHost: spec [
-
-	"This will select an appropriate UI manager"
-	SystemVersion current major < 8
-		ifTrue: [ UIManager default: UIManager forCurrentSystemConfiguration ]
+		spec package: 'BlocHost-Morphic' with: [
+			spec requires: #(#Bloc) ].
+	]
 ]
