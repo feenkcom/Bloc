@@ -164,17 +164,17 @@ BlTextFontAndStyleBuilder >> initialize [
 
 { #category : #'private - accessing' }
 BlTextFontAndStyleBuilder >> privateFontSlant [
-	^ fontSlant ifNil: [ defaultFont ifNotNil: #fontSlant ]
+	^ fontSlant ifNil: [ defaultFont ifNotNil: [ :v | v fontSlant ] ]
 ]
 
 { #category : #'private - accessing' }
 BlTextFontAndStyleBuilder >> privateFontStretch [
-	^ fontStretch ifNil: [ defaultFont ifNotNil: #fontStretch ]
+	^ fontStretch ifNil: [ defaultFont ifNotNil: [ :v | v fontStretch ] ]
 ]
 
 { #category : #'private - accessing' }
 BlTextFontAndStyleBuilder >> privateFontWeight [
-	^ fontWeight ifNil: [ defaultFont ifNotNil: #fontWeight ]
+	^ fontWeight ifNil: [ defaultFont ifNotNil: [ :v | v fontWeight ] ]
 ]
 
 { #category : #private }
@@ -192,7 +192,7 @@ BlTextFontAndStyleBuilder >> resolvedDefaultFontSize [
 BlTextFontAndStyleBuilder >> resolvedFontFamilyName [
 	<return: #String>
 	^ self familyName
-		ifNil: [ defaultFontFamilyName ifNil: [ defaultFont ifNotNil: #familyName ] ]
+		ifNil: [ defaultFontFamilyName ifNil: [ defaultFont ifNotNil: [ :v | v familyName ] ] ]
 ]
 
 { #category : #'font - size' }
