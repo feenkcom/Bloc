@@ -164,11 +164,11 @@ BlSpartaElementExamples >> wheelSpectrumColor [
 		when: BlMouseDownEvent do: [ :evt | wheel requestFocus ];
 		when: BlKeyDownEvent
 			do: [ :evt | 
-				evt key name = '1' ifTrue: [ segmentCount := 360 ].
-				evt key name = '2' ifTrue: [ segmentCount := 45 ].
-				evt key name = '3' ifTrue: [ segmentCount := 24 ].
-				evt key name = '4' ifTrue: [ segmentCount := 12 ].
-				evt key name = '5' ifTrue: [ segmentCount := 6 ].
+				evt key name = #'1' ifTrue: [ segmentCount := 360 ].
+				evt key name = #'2' ifTrue: [ segmentCount := 45 ].
+				evt key name = #'3' ifTrue: [ segmentCount := 24 ].
+				evt key name = #'4' ifTrue: [ segmentCount := 12 ].
+				evt key name = #'5' ifTrue: [ segmentCount := 6 ].
 				wheel invalidate ];
 		requestFocus.
 	^ wheel
