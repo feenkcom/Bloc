@@ -13,7 +13,7 @@ BlWinitHost class >> initialize [
 
 { #category : #'driver selection' }
 BlWinitHost class >> isSupported [
-	^ Winit isSupported and: [ RustWindowingEventFetcher default eventLoop isWinit ]
+	^ Winit30 isSupported and: [ RustWindowingEventFetcher default eventLoop isWinit ]
 ]
 
 { #category : #'driver selection' }
