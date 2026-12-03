@@ -25,7 +25,7 @@ Class {
 BlSpartaElement >> drawOnSpartaCanvas: aCanvas [
 	super drawOnSpartaCanvas: aCanvas.
 	
-	renderingStrategy gtValueWithArgs: { aCanvas . self }
+	renderingStrategy valueWithEnoughArguments: { aCanvas . self }
 ]
 
 { #category : #initialization }

@@ -26,7 +26,7 @@ BrStencilValuableExecutor >> arguments [
 BrStencilValuableExecutor >> execute [
 	<return: #BlElement>
 
-	^ self valuable gtValueWithArgs: self arguments
+	^ self valuable valueWithEnoughArguments: self arguments
 ]
 
 { #category : #initialization }
