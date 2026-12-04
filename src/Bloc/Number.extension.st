@@ -22,6 +22,11 @@ Number >> asTranslate3D [
 ]
 
 { #category : #'*Bloc' }
+Number >> blocResolveNumberForTheme: aTheme [
+	^ self
+]
+
+{ #category : #'*Bloc' }
 Number >> closeTo: num epsilon: anEpsilon [
 	"are these two numbers close?"
 
