@@ -8,8 +8,8 @@ Class {
 		'subThemes'
 	],
 	#classVars : [
-		'UniqueIdGenerator',
-		'default'
+		'default',
+		'UniqueIdGenerator'
 	],
 	#category : #'Bloc-Core-Theme'
 }
