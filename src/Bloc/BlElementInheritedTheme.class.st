@@ -9,7 +9,9 @@ Class {
 
 { #category : #accessing }
 BlElementInheritedTheme class >> default [
-	^ uniqueInstance ifNil: [ uniqueInstance := self new theme: BlTheme default ]
+	(uniqueInstance isNil or: [uniqueInstance theme ~~ BlTheme default])
+		ifTrue: [uniqueInstance := self new theme: BlTheme default].
+	^uniqueInstance
 ]
 
 { #category : #converting }
