@@ -37,7 +37,7 @@ BrValuableStencil >> arguments: aCollectionOfObjects [
 BrValuableStencil >> create [
 	<return: #Object>
 	
-	^ self valuable gtValueWithArgs: self arguments
+	^ self valuable valueWithEnoughArguments: self arguments
 ]
 
 { #category : #initialization }

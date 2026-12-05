@@ -466,6 +466,16 @@ BlElement >> asElement [
 	^ self 
 ]
 
+{ #category : #converting }
+BlElement >> asStencil [
+	^ self
+]
+
+{ #category : #converting }
+BlElement >> asStencilBuilder: aStencilBuilderClass [
+	^ [ self ] asStencil: aStencilBuilderClass
+]
+
 { #category : #'children add/remove' }
 BlElement >> attachChild: anElement [
 	"Attaches previously detached element as my last direct child.
