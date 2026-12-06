@@ -39,10 +39,10 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
 		spec
 			baseline: 'SpartaSkia' with: [
-				spec repository: 'github://feenkcom/Sparta:v0.8.250/src' ].
+				spec repository: 'github://feenkcom/Sparta:v0.8.251/src' ].
 		spec
 			baseline: 'Winit' with: [
-				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.169/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.170/src' ].
 
 		spec package: 'Bloc' with: [
 			spec requires: #(#BeaconCore #Fenster #Telemetry #FuturesCore) ].
