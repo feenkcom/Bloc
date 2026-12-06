@@ -82,6 +82,19 @@ BlTheme >> onThemeModified [
 	subThemes values do: [ :aSubTheme | aSubTheme refreshThemeable ]
 ]
 
+{ #category : #accessing }
+BlTheme >> spaceBackground [
+	^ BlThemeableColor
+		color: [ :aTheme | aTheme spaceBackgroundColor ]
+		source: [ :aTheme | aTheme spaceBackground ]
+		forTheme: self
+]
+
+{ #category : #accessing }
+BlTheme >> spaceBackgroundColor [
+	^ Color white
+]
+
 { #category : #subthemes }
 BlTheme >> subThemeAt: aKey ifAbsentPut: aFactoryBlock [
 	^ self subThemes

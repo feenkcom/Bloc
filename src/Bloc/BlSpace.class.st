@@ -722,7 +722,7 @@ BlSpace >> defaultRoot [
 
 { #category : #initialization }
 BlSpace >> defaultRootBackground [
-	^ Color white
+	^ BlTheme default spaceBackground
 ]
 
 { #category : #initialization }
