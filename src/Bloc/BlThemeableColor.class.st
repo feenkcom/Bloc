@@ -107,6 +107,11 @@ BlThemeableColor >> isColor [
 ]
 
 { #category : #testing }
+BlThemeableColor >> isOpaque [
+	^ color isOpaque
+]
+
+{ #category : #testing }
 BlThemeableColor >> isTransparent [
 	^ color isTransparent
 ]
