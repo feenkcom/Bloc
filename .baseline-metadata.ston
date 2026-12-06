@@ -1,6 +1,6 @@
 {
 	"repositories" : {
-		"github://feenkcom/gtoolkit-glutin/src" : "v0.8.170",
+		"github://feenkcom/gtoolkit-glutin/src" : "v0.8.171",
 		"github://feenkcom/Sparta/src" : "v0.8.251",
 		"github://feenkcom/fenster/src" : "v0.8.25",
 		"github://feenkcom/beacon-st/src" : "v0.5.129",
