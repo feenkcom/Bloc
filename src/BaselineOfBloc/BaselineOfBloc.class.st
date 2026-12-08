@@ -27,13 +27,13 @@ BaselineOfBloc >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'BeaconCore' with: [
-				spec repository: 'github://feenkcom/beacon-st:v0.5.129/src' ].
+				spec repository: 'github://feenkcom/beacon-st:v0.5.130/src' ].
 		spec
 			baseline: 'Telemetry' with: [
-				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.87/src' ].
+				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.88/src' ].
 		spec
 			baseline: 'FuturesCore' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.173/src' ].
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.174/src' ].
 		spec
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
@@ -42,7 +42,7 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/Sparta:v0.8.251/src' ].
 		spec
 			baseline: 'Winit' with: [
-				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.171/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.172/src' ].
 
 		spec package: 'Bloc' with: [
 			spec requires: #(#BeaconCore #Fenster #Telemetry #FuturesCore) ].

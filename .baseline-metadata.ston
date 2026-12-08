@@ -1,11 +1,11 @@
 {
 	"repositories" : {
-		"github://feenkcom/gtoolkit-glutin/src" : "v0.8.171",
+		"github://feenkcom/gtoolkit-glutin/src" : "v0.8.172",
 		"github://feenkcom/Sparta/src" : "v0.8.251",
 		"github://feenkcom/fenster/src" : "v0.8.25",
-		"github://feenkcom/beacon-st/src" : "v0.5.129",
-		"github://feenkcom/pharo-futures/src" : "v0.6.173",
-		"github://feenkcom/gtoolkit-examples/src" : "v0.8.157",
-		"github://feenkcom/pharo-telemetry/src" : "v0.7.87"
+		"github://feenkcom/beacon-st/src" : "v0.5.130",
+		"github://feenkcom/pharo-futures/src" : "v0.6.174",
+		"github://feenkcom/gtoolkit-examples/src" : "v0.8.158",
+		"github://feenkcom/pharo-telemetry/src" : "v0.7.88"
 	}
 }
