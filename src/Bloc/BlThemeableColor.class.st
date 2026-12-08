@@ -165,6 +165,11 @@ BlThemeableColor >> red [
 ]
 
 { #category : #dispatching }
+BlThemeableColor >> spartaStrokeLine: aLine with: aStrokePainter [
+	^ color spartaStrokeLine: aLine with: aStrokePainter
+]
+
+{ #category : #dispatching }
 BlThemeableColor >> spartaStrokePath: aPath with: aStrokePainter [
 	color spartaStrokePath: aPath with: aStrokePainter
 ]
