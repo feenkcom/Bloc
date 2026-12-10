@@ -39,7 +39,7 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
 		spec
 			baseline: 'SpartaSkia' with: [
-				spec repository: 'github://feenkcom/Sparta:v0.8.251/src' ].
+				spec repository: 'github://feenkcom/Sparta:v0.8.252/src' ].
 		spec
 			baseline: 'Winit' with: [
 				spec repository: 'github://feenkcom/gtoolkit-glutin:v0.8.172/src' ].
