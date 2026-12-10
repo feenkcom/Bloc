@@ -28,13 +28,13 @@ BlPngExporter >> export [
 	<return: #FileReference>
 
 	^ self doExport: [ :aCanvas |
-		| aForm |
-		aForm := aCanvas asForm.
-		
-		self fileName asFileReference ensureDelete.
-		PNGReadWriter putForm: aForm onFileNamed: self fileName.
-		
-		self fileName asFileReference ]
+		| aFileReference |
+		aFileReference := self fileName asFileReference.
+		aFileReference ensureDelete.
+		aCanvas
+			writePngTo: aFileReference
+			ifUnsupported: [ PNGReadWriter putForm: aCanvas asForm onFileNamed: aFileReference ].
+		aFileReference ]
 ]
 
 { #category : #'api - exporting' }
