@@ -5,7 +5,7 @@
 		"github://feenkcom/fenster/src" : "v0.8.25",
 		"github://feenkcom/beacon-st/src" : "v0.5.130",
 		"github://feenkcom/pharo-futures/src" : "v0.6.174",
-		"github://feenkcom/gtoolkit-examples/src" : "v0.8.159",
-		"github://feenkcom/pharo-telemetry/src" : "v0.7.89"
+		"github://feenkcom/gtoolkit-examples/src" : "v0.8.160",
+		"github://feenkcom/pharo-telemetry/src" : "v0.7.90"
 	}
 }
