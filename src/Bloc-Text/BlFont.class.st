@@ -44,6 +44,21 @@ BlFont >> fontPropertiesTarget [
 	^ self
 ]
 
+{ #category : #'as yet unclassified' }
+BlFont >> gtDisplayOn: aStream [
+	aStream
+		nextPutAll: self familyName;
+		nextPutAll: ', ';
+		print: self fontSize;
+		nextPutAll: ' (weight: ';
+		nextPutAll: self fontWeight name;
+		nextPutAll: ', slant: ';
+		nextPutAll: self fontSlant name;
+		nextPutAll: ', stretch: ';
+		nextPutAll: self fontStretch name;
+		nextPut: $)
+]
+
 { #category : #initialization }
 BlFont >> initialize [
 	super initialize.
