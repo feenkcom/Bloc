@@ -30,10 +30,10 @@ BaselineOfBloc >> baseline: spec [
 				spec repository: 'github://feenkcom/beacon-st:v0.5.130/src' ].
 		spec
 			baseline: 'Telemetry' with: [
-				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.90/src' ].
+				spec repository: 'github://feenkcom/pharo-telemetry:v0.7.91/src' ].
 		spec
 			baseline: 'FuturesCore' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.174/src' ].
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.175/src' ].
 		spec
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
