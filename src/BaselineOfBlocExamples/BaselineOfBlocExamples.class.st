@@ -9,6 +9,8 @@ BaselineOfBlocExamples >> baseline: spec [
 	<baseline>
 	spec for: #'common' do: [
 		spec 
+			baseline: 'FuturesExamples'
+					with: [ spec repository: 'github://feenkcom/pharo-futures:main/src' ];
 			baseline: 'Bloc' with: [
 				spec repository: 'github://feenkcom/Bloc:main/src' ];
 			baseline: 'Beacon' with: [
@@ -23,7 +25,7 @@ BaselineOfBlocExamples >> baseline: spec [
 			package: #'Bloc-Layout-Examples' with: [
 				spec requires: #('Bloc' 'GToolkitExamplesEngine' ). ];
 			package: #'Bloc-Examples' with: [
-				spec requires: #('Bloc' ). ];
+				spec requires: #('Bloc' 'FuturesExamples' ). ];
 			package: #'Bloc-Compositor-Examples' with: [
 				spec requires: #('Bloc' #'Bloc-Examples' ). ];
 			package: #'Bloc-Docs' with: [
