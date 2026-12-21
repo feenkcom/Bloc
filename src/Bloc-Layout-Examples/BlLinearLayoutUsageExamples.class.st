@@ -976,3 +976,84 @@ BlLinearLayoutUsageExamples >> twoChildrenOnOppositeSidesWithSpan [
 
 	^ parent
 ]
+
+{ #category : #'layout - fit content limited' }
+BlLinearLayoutUsageExamples >> verticalFitContentLimitedWrapperConstrainsContent [
+	<gtExample>
+	<return: #BlElement>
+	| viewport row wrapper content lastLine |
+	viewport := self verticalFitContentWrapperOverflowsLimitedRow.
+	row := viewport childNamed: #limitedRow.
+	wrapper := row childNamed: #wrapper.
+	content := wrapper childNamed: #limitedContent.
+	lastLine := content childNamed: #lastLine.
+	wrapper constraintsDo: [ :c | c vertical fitContentLimited ].
+	viewport forceLayout.
+	self
+		assert: wrapper height
+		equals: row height - (row childNamed: #header) height.
+	self assert: content height equals: wrapper height.
+	self assert: content bounds inSpace bottom equals: row bounds inSpace bottom.
+	self assert: lastLine bounds inSpace bottom > content bounds inSpace bottom.
+	^ viewport
+]
+
+{ #category : #'layout - fit content limited' }
+BlLinearLayoutUsageExamples >> verticalFitContentWrapperOverflowsLimitedRow [
+	<gtExample>
+	<return: #BlElement>
+	| viewport row header wrapper content lastLine |
+	lastLine := BlElement new
+			background: Color red;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical exact: 30 ];
+			yourself.
+	content := BlElement new
+			layout: BlLinearLayout vertical;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContentLimited ];
+			addChild: (BlElement new
+					background: Color veryLightGray;
+					constraintsDo: [ :c | 
+						c horizontal matchParent.
+						c vertical exact: 270 ]);
+			addChild: lastLine as: #lastLine;
+			yourself.
+	wrapper := BlElement new
+			layout: BlLinearLayout vertical;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContent ];
+			addChild: content as: #limitedContent;
+			yourself.
+	header := BlElement new
+			background: Color lightBlue;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical exact: 20 ];
+			yourself.
+	row := BlElement new
+			layout: BlLinearLayout vertical;
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical fitContentLimited ];
+			clipChildren: true;
+			addChild: header as: #header;
+			addChild: wrapper as: #wrapper;
+			yourself.
+	viewport := BlElement new
+			size: 200 @ 150;
+			layout: BlLinearLayout vertical;
+			outskirts: BlOutskirts outside;
+			border: (BlBorder paint: Color gray width: 2);
+			addChild: row as: #limitedRow;
+			yourself.
+	viewport forceLayout.
+	self assert: row height equals: viewport height.
+	self assert: wrapper height equals: 300.
+	self assert: content height equals: wrapper height.
+	self assert: lastLine bounds inSpace top >= row bounds inSpace bottom.
+	^ viewport
+]

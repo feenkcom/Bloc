@@ -58,6 +58,13 @@ BlElementBoundsUpdater >> copyWithViewport: aBlElementBounds [
 	^ self copy viewport: aBlElementBounds
 ]
 
+{ #category : #testing }
+BlElementBoundsUpdater >> hasExtentChangeFor: anElement [
+	| aChange |
+	aChange := changes at: anElement ifAbsent: [ ^ false ].
+	^ aChange newExtent notNil
+]
+
 { #category : #initialization }
 BlElementBoundsUpdater >> initialize [
 	super initialize.
