@@ -81,11 +81,3 @@ BlTextNextBuilder >> stream: aBlTextStream [
 BlTextNextBuilder >> tab [
 	self put: Character tab
 ]
-
-{ #category : #accessing }
-BlTextNextBuilder >> with: aBlock [
-	| previewAttribute |
-	previewAttribute := BrGlamorousTriangleExpanderTextAttribute new
-			attributesCreatingBlock: aBlock.
-	attributesBuilder attribute: previewAttribute
-]

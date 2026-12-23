@@ -565,18 +565,6 @@ BlText >> last [
 	^ self at: self size
 ]
 
-{ #category : #'text - accessing' }
-BlText >> lineCount [
-	| count |
-	count := 0.
-	self asString
-		lineIndicesDo: [ :start :end :delim | 
-			((self attributesAt: delim)
-				noneSatisfy: [ :att | att isKindOf: BrTextHideAttribute ])
-				ifTrue: [ count := count + 1 ] ].
-	^ count
-]
-
 { #category : #'text - copying' }
 BlText >> nextGeneration [
 	"Return a copy of this text marked as a next generation of this one"

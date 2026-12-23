@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Text-Manifest'
 }
 
+{ #category : #dependencies }
+ManifestBlocText class >> mustNotDependOn [
+	^ {'Brick'.
+		'Brick-Editor'}
+]
+
 { #category : #testing }
 ManifestBlocText class >> shouldValidateBaseline [
 	^ true
