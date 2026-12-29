@@ -13,7 +13,7 @@ BaselineOfBlocExamples >> baseline: spec [
 				spec repository: 'github://feenkcom/pharo-futures:v0.6.175/src' ].
 		spec
 			baseline: 'Bloc' with: [
-				spec repository: 'github://feenkcom/Bloc:v0.9.163/src' ].
+				spec repository: 'github://feenkcom/Bloc:v0.9.164/src' ].
 		spec
 			baseline: 'Beacon' with: [
 				spec repository: 'github://feenkcom/beacon-st:v0.5.130/src' ].
