@@ -1,5 +1,5 @@
 "
-Logical key represents a platform dependent key. For example, primary key on MacOS is `Meta`, while primary key on Windows is `Control`. A logical key be solved to a platform specific physical key at runtime {{gtExample:BlLogicalKeyboardKey>>#asPhysicalKey}}.
+Logical key represents a platform dependent key. For example, primary key on MacOS is `Meta`, while primary key on Windows is `Control`. A logical key be solved to a platform specific physical key at runtime {{gtMethod:BlLogicalKeyboardKey>>#asPhysicalKey}}.
 
 
 "
