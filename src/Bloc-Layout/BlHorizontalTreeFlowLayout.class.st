@@ -33,6 +33,38 @@ BlHorizontalTreeFlowLayout class >> isAnimationEnabled [
 ]
 
 { #category : #private }
+BlHorizontalTreeFlowLayout >> activeScrollCorrection [
+	| anAnimation anElement |
+	anAnimation := snapAnimation
+			ifNotNil: [ :each | each horizontalTreeFlowScrollCorrection ].
+	anAnimation ifNil: [ ^ nil ].
+	anElement := anAnimation target ifNil: [ ^ nil ].
+	^ anElement layout == self ifTrue: [ anAnimation ]
+]
+
+{ #category : #scrolling }
+BlHorizontalTreeFlowLayout >> animateScrollCorrectionIn: anElement [
+	"Capture the displayed scroll offset before the children change."
+
+	| anOffset anAnimation |
+	anOffset := self computeHorizontalScrollOffsetIn: anElement.
+	self stopAnimation.
+	(anElement width > 0 and: [ self class isAnimationEnabled ])
+		ifFalse: [ ^ self ].
+
+	anAnimation := BlHorizontalTreeFlowScrollCorrection new startOffset: anOffset.
+	anAnimation
+		onStepDo: [ :each | 
+			(snapAnimation == anAnimation and: [ anElement layout == self ])
+				ifTrue: [ anElement requestLayout ] ];
+		onFinishedDo: [ snapAnimation == anAnimation
+				ifTrue: [ snapAnimation := nil.
+					anElement layout == self ifTrue: [ anElement requestLayout ] ] ].
+	snapAnimation := anAnimation.
+	anElement addAnimation: anAnimation
+]
+
+{ #category : #private }
 BlHorizontalTreeFlowLayout >> basicNumberOfVisibleColumns: aColumnsCount in: anElement [
 	anElement
 		layoutDo: [ :l | 
@@ -90,7 +122,7 @@ BlHorizontalTreeFlowLayout >> computeHorizontalScrollOffsetIn: anElement [
 
 { #category : #'api - scrolling' }
 BlHorizontalTreeFlowLayout >> computeHorizontalScrollRangeIn: anElement [
-	| minLeft maxRight |
+	| minLeft maxRight aRange |
 	self assert: [ anElement layout == self ].
 
 	minLeft := nil.
@@ -110,7 +142,12 @@ BlHorizontalTreeFlowLayout >> computeHorizontalScrollRangeIn: anElement [
 	minLeft := minLeft - self horizontalCellSpacing.
 	maxRight := maxRight + self horizontalCellSpacing.
 
-	^ maxRight - minLeft
+	aRange := maxRight - minLeft.
+	self activeScrollCorrection
+		ifNotNil: [ :anAnimation | 
+			anAnimation target == anElement
+				ifTrue: [ aRange := aRange max: anElement width + minLeft abs ] ].
+	^ aRange
 ]
 
 { #category : #measure }
@@ -190,6 +227,27 @@ BlHorizontalTreeFlowLayout >> initialize [
 	properties := BlHorizontalTreeFlowLayoutProperties new.
 ]
 
+{ #category : #layout }
+BlHorizontalTreeFlowLayout >> layout: aParentLayoutNode [
+	| anAnimation children aTargetOffset aTranslation |
+	super layout: aParentLayoutNode.
+	anAnimation := self activeScrollCorrection ifNil: [ ^ self ].
+
+	children := aParentLayoutNode children.
+	children
+		ifEmpty: [ self stopAnimation.
+			^ self ].
+
+	aTargetOffset := self horizontalCellSpacing
+			- (children detectMin: [ :each | each left ]) left.
+	aTranslation := anAnimation translationForOffset: aTargetOffset.	"Settle before the element position tolerance can discard the last movement."
+	aTranslation abs <= (BlElement epsilon * 2)
+		ifTrue: [ self stopAnimation.
+			^ self ].
+	children do: [ :each | each offsetByX: aTranslation ].
+	anAnimation markFrameApplied
+]
+
 { #category : #measure }
 BlHorizontalTreeFlowLayout >> measure: aParentLayoutNode [
 	| aState |
@@ -220,12 +278,12 @@ BlHorizontalTreeFlowLayout >> mouseWheelEvent: anEvent [
 	We therefore disable most of the code for now."
 
 	| aScrollDiff |
-	self stopAnimation.	
 	"anEvent phase = WinitEventTouchPhase Started
 		ifTrue: [
 			allowedToScroll := true.
 			anEvent consumed: true.
-			^ self ]."	"anEvent phase = WinitEventTouchPhase Ended
+			^ self ]."
+	"anEvent phase = WinitEventTouchPhase Ended
 		ifTrue: [
 			allowedToScroll := false.
 			anEvent consumed: true.
@@ -237,10 +295,11 @@ BlHorizontalTreeFlowLayout >> mouseWheelEvent: anEvent [
 			
 			anEvent currentTarget enqueueTask: snapDelay.
 			
-			^ self ]."	"allowedToScroll
+			^ self ]."
+	"allowedToScroll
 		ifFalse: [ ^ self ]."
-
 	anEvent isPrimarilyHorizontal ifFalse: [ ^ self ].
+	self stopAnimation.
 
 	anEvent consumed: true.
 
@@ -339,15 +398,22 @@ BlHorizontalTreeFlowLayout >> smoothNumberOfVisibleColumns: aColumnsCount in: an
 BlHorizontalTreeFlowLayout >> smoothScrollToColumn: aColumn in: anElement [
 	| childrenGrid |
 	self assert: [ anElement layout == self ].
-	self class isAnimationEnabled ifFalse: [
-		self scrollToColumn: aColumn in: anElement.
-		^ self ].
+	self class isAnimationEnabled
+		ifFalse: [ self scrollToColumn: aColumn in: anElement.
+			^ self ].
+	self activeScrollCorrection
+		ifNotNil: [ :aCorrection | 
+			(self firstVisibleColumn = aColumn and: [ self horizontalOffset isZero ])
+				ifFalse: [ aCorrection hasAppliedFrame
+						ifTrue: [ self animateScrollCorrectionIn: anElement ].
+					self basicScrollToColumn: aColumn in: anElement ].
+			^ self ].
 	self stopAnimation.
-	
+
 	anElement width isZero
 		ifTrue: [ self basicScrollToColumn: aColumn in: anElement.
 			^ self ].
-	
+
 	childrenGrid := BlHorizontalTreeFlowLayoutGrid
 			fromLayoutNodes: anElement children accountedByLayout.
 	childrenGrid
@@ -371,47 +437,59 @@ BlHorizontalTreeFlowLayout >> smoothScrollToColumn: aColumn in: anElement [
 
 { #category : #private }
 BlHorizontalTreeFlowLayout >> snapTo: anElement [
-	| visibleChildren firstChild firstVisibleColumn childrenGrid maxVisibleColumn|
+	| visibleChildren firstChild firstVisibleColumn childrenGrid maxVisibleColumn |
 	self assert: [ anElement layout == self ].
-	
-	visibleChildren := anElement children select: [ :each | each isVisibleInParent ].
-	visibleChildren ifEmpty: [
-		self firstVisibleColumn: 1.
-		self horizontalOffset: 0.
-		^ self ].
+	self stopAnimation.
+
+	visibleChildren := anElement children
+			select: [ :each | each isVisibleInParent ].
+	visibleChildren
+		ifEmpty: [ self firstVisibleColumn: 1.
+			self horizontalOffset: 0.
+			^ self ].
 
 	childrenGrid := BlHorizontalTreeFlowLayoutGrid
-		fromLayoutNodes: anElement children accountedByLayout.
-	
-	maxVisibleColumn := (childrenGrid numberOfColumns - self numberOfVisibleColumns + 1) max: 1.
-	
-	firstChild := visibleChildren detectMin: [ :each | each constraints horizontalTreeFlow depth ].
+			fromLayoutNodes: anElement children accountedByLayout.
+
+	maxVisibleColumn := childrenGrid numberOfColumns - self numberOfVisibleColumns
+			+ 1 max: 1.
+
+	firstChild := visibleChildren
+			detectMin: [ :each | each constraints horizontalTreeFlow depth ].
 	firstVisibleColumn := firstChild position x >= (firstChild width negated / 2.0)
-		ifTrue: [ (firstChild constraints horizontalTreeFlow depth) min: maxVisibleColumn ]
-		ifFalse: [ (firstChild constraints horizontalTreeFlow depth + 1) min: maxVisibleColumn ].
-	
+			ifTrue: [ firstChild constraints horizontalTreeFlow depth min: maxVisibleColumn ]
+			ifFalse: [ firstChild constraints horizontalTreeFlow depth + 1 min: maxVisibleColumn ].
+
 	self firstVisibleColumn: firstVisibleColumn.
-	
+
 	childrenGrid
 		anyCellInColumn: firstVisibleColumn
-		ifPresent: [ :aChild |
+		ifPresent: [ :aChild | 
 			| initialOffset |
-			
 			initialOffset := (aChild position x / anElement width) negated.
-			snapAnimation := (BlNumberTransition new
-				onStepDo: [ :eachOffset | anElement layoutDo: [ :l | l horizontalOffset: eachOffset ] ];
-				from: initialOffset;
-				to: 0;
-				duration: 150 milliSeconds).
-			
+			snapAnimation := BlNumberTransition new
+					onStepDo: [ :eachOffset | anElement layoutDo: [ :l | l horizontalOffset: eachOffset ] ];
+					from: initialOffset;
+					to: 0;
+					duration: 150 milliSeconds.
+
 			self horizontalOffset: initialOffset.
 			anElement addAnimation: snapAnimation ]
-		ifEmpty:  [ self horizontalOffset: 0 ]
+		ifEmpty: [ self horizontalOffset: 0 ]
 ]
 
 { #category : #private }
 BlHorizontalTreeFlowLayout >> stopAnimation [
-	snapAnimation ifNotNil: [ :anAnimation | anAnimation stopIfRunning ].
+	snapAnimation
+		ifNotNil: [ :anAnimation | 
+			| anElement |
+			anElement := anAnimation target.
+			anElement ifNotNil: [ anElement dequeueTask: anAnimation ].
+			anAnimation stopIfRunning.
+			snapAnimation == anAnimation
+				ifTrue: [ snapAnimation := nil.
+					(anElement notNil and: [ anElement layout == self ])
+						ifTrue: [ anElement requestLayout ] ] ].
 	snapDelay ifNotNil: [ :aDelay | aDelay stop ]
 ]
 
