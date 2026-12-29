@@ -1256,6 +1256,54 @@ BlHorizontalTreeFlowLayoutExamples >> fitContentNodes [
 		childD.}
 ]
 
+{ #category : #examples }
+BlHorizontalTreeFlowLayoutExamples >> fourColumns_scripter_retargetRemovalAnimation [
+	<gtExample>
+	| aScripter aParent aLayout aPaneA aPaneB aPaneC aPaneD originalTime aDuration aMidpoint aRetargetedStart aNextPosition |
+	aScripter := self scripterOnColumns: 4 startingAt: 3.
+	aParent := aScripter element.
+	aLayout := aParent layout.
+	aPaneA := aParent childNamed: #'child-A'.
+	aPaneB := aParent childNamed: #'child-B'.
+	aPaneC := aParent childNamed: #'child-C'.
+	aPaneD := aParent childNamed: #'child-D'.
+
+	originalTime := aScripter time.
+	[ aScripter space time: BlTime simulated.
+	aLayout animateScrollCorrectionIn: aParent.
+	aPaneD removeFromParent.
+	aDuration := aLayout activeScrollCorrection duration.
+	aScripter pulse.
+	aScripter time wait: aDuration / 4.
+	aScripter pulse.
+	aMidpoint := aPaneB position x.
+
+	aLayout animateScrollCorrectionIn: aParent.
+	aPaneC removeFromParent.
+	aScripter pulse.
+	aRetargetedStart := aPaneB position x.
+	self assert: (aRetargetedStart closeTo: aMidpoint precision: 0.01).
+	aScripter time wait: aDuration / 4.
+	aScripter pulse.
+	aNextPosition := aPaneB position x.
+	self assert: aNextPosition > aRetargetedStart.
+
+	aScripter time wait: aDuration.
+	aScripter pulse.
+	self assert: aPaneA position x equals: aLayout horizontalCellSpacing.
+	self assert: aPaneB position x > aNextPosition.
+	self assert: aParent children size equals: 2 ]
+		ensure: [ aLayout stopAnimation.
+			aScripter space time: originalTime ].
+	aScripter userData
+		at: #paneBHorizontalPositions
+		put: {aMidpoint.
+				aRetargetedStart.
+				aNextPosition.
+				aPaneB position x}.
+	^ aScripter
+]
+
 { #category : #support }
 BlHorizontalTreeFlowLayoutExamples >> installBasicScrollToColumnMetaLink: aLastValue [
 	| aNode aMetaLink |
@@ -3730,6 +3778,24 @@ BlHorizontalTreeFlowLayoutExamples >> rowCellSplitsInto256ParentNode_layoutState
 	^ aState
 ]
 
+{ #category : #support }
+BlHorizontalTreeFlowLayoutExamples >> scripterOnColumns: aColumnCount startingAt: aColumn [
+	| aParent |
+	aParent := BlElement new
+			layout: (BlHorizontalTreeFlowLayout new
+					numberOfVisibleColumns: 2;
+					firstVisibleColumn: aColumn;
+					horizontalOffset: 0;
+					cellSpacing: 2);
+			constraintsDo: [ :c | 
+				c horizontal matchParent.
+				c vertical matchParent ];
+			addChildren: (self oneLongLineNodes first: aColumnCount).
+	^ BlScripter new
+		extent: 800 @ 600;
+		element: aParent
+]
+
 { #category : #'examples - elements' }
 BlHorizontalTreeFlowLayoutExamples >> singleColumnFlow [
 	<gtExample>
@@ -4119,6 +4185,59 @@ BlHorizontalTreeFlowLayoutExamples >> singleColumnSplitsInTwoParentNode_layoutSt
 	^ aState
 ]
 
+{ #category : #examples }
+BlHorizontalTreeFlowLayoutExamples >> threeColumns_scripter_animateRemovingLastColumn [
+	<gtExample>
+	| aScripter aParent aLayout aPaneA aPaneB aPaneC originalTime aStartX aTargetX aQuarterX aDuration |
+	aScripter := self scripterOnColumns: 3 startingAt: 2.
+	aParent := aScripter element.
+	aLayout := aParent layout.
+	aPaneA := aParent childNamed: #'child-A'.
+	aPaneB := aParent childNamed: #'child-B'.
+	aPaneC := aParent childNamed: #'child-C'.
+	aStartX := aPaneB position x.
+	aTargetX := aPaneC position x.
+	self assert: aStartX equals: aLayout horizontalCellSpacing.
+
+	originalTime := aScripter time.
+	[ aScripter space time: BlTime simulated.
+	aLayout animateScrollCorrectionIn: aParent.
+	aPaneC removeFromParent.
+	aDuration := aLayout activeScrollCorrection duration.
+	aScripter pulse.
+	self assert: aPaneB position x equals: aStartX.
+	self assert: aParent children size equals: 2.
+
+	aScripter time wait: aDuration / 4.
+	aScripter pulse.
+	aQuarterX := aPaneB position x.
+	self
+		assert: (aQuarterX
+				closeTo: aStartX
+						+ ((aTargetX - aStartX) * (BlQuinticInterpolator default interpolate: 0.25))
+				precision: 0.01).
+	self assert: aQuarterX < aTargetX.
+
+	aScripter time wait: aDuration * 13 / 20.
+	aScripter pulse.
+	aScripter time wait: aDuration.
+	aScripter pulse.
+	self assert: aPaneA position x equals: aLayout horizontalCellSpacing.
+	self assert: aPaneB position x equals: aTargetX.
+	self assert: (aLayout computeHorizontalScrollOffsetIn: aParent) isZero.
+	self
+		assert: (aLayout computeHorizontalScrollRangeIn: aParent)
+		equals: aParent width ]
+		ensure: [ aLayout stopAnimation.
+			aScripter space time: originalTime ].
+	aScripter userData
+		at: #paneBHorizontalPositions
+		put: {aStartX.
+				aQuarterX.
+				aTargetX}.
+	^ aScripter
+]
+
 { #category : #'examples - elements' }
 BlHorizontalTreeFlowLayoutExamples >> twoColumnFlow1 [
 	<gtExample>
@@ -4431,4 +4550,42 @@ BlHorizontalTreeFlowLayoutExamples >> twoColumnFlow2ParentNode_layoutState_fillE
 	self assert: aChild extent equals: 397 @ 596.
 
 	^ aState
+]
+
+{ #category : #examples }
+BlHorizontalTreeFlowLayoutExamples >> twoColumns_scripter_animateAddingTrailingColumn [
+	<gtExample>
+	| aScripter aParent aLayout aPaneB aPaneC originalTime startX intermediateX finalX |
+	aScripter := self scripterOnColumns: 2 startingAt: 1.
+	aParent := aScripter element.
+	aLayout := aParent layout.
+	aPaneB := aParent childNamed: #'child-B'.
+	aPaneC := self oneLongLineNodes third.
+	startX := aPaneB position x.
+	originalTime := aScripter time.
+	[ aScripter space time: BlTime simulated.
+	aLayout animateScrollCorrectionIn: aParent.
+	aParent addChild: aPaneC.
+	aLayout smoothScrollToColumn: 2 in: aParent.
+	aScripter pulse.
+	self assert: aPaneB position x equals: startX.
+
+	aScripter time wait: 80 milliSeconds.
+	aScripter pulse.
+	intermediateX := aPaneB position x.
+	self assert: intermediateX < startX.
+
+	aScripter time wait: 1 second.
+	aScripter pulse.
+	finalX := aPaneB position x.
+	self assert: intermediateX > finalX.
+	self assert: finalX equals: aLayout horizontalCellSpacing ]
+		ensure: [ aLayout stopAnimation.
+			aScripter space time: originalTime ].
+	aScripter userData
+		at: #paneBHorizontalPositions
+		put: {startX.
+				intermediateX.
+				finalX}.
+	^ aScripter
 ]
